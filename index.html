@@ -18,9 +18,9 @@
   <div class="lang-backdrop" id="langBackdrop">
     <div class="lang-box">
       <div class="card-corner-tl"></div><div class="card-corner-br"></div>
-      <span class="badge-jp">言語選択 • LANGUAGE SELECT</span>
-      <h2>Choose Interface Language</h2>
-      <p>Select your language.</p>
+      <span class="badge-jp" data-i18n="languageBadge">言語選択 • LANGUAGE SELECT</span>
+      <h2 data-i18n="languageTitle">Choose Interface Language</h2>
+      <p data-i18n="languagePrompt">Select your language.</p>
       <div class="lang-options">
         <button class="lang-btn" data-lang="en"><span class="btn-jp">英語</span><span class="btn-en">English</span></button>
         <button class="lang-btn" data-lang="ja"><span class="btn-jp">日本語</span><span class="btn-en">Japanese</span></button>
@@ -30,7 +30,7 @@
   </div>
 
   <!-- Navigation -->
-  <nav class="top-nav" aria-label="Main navigation">
+  <nav class="top-nav" aria-label="Main navigation" data-i18n-aria="navLabel">
     <a class="brand" href="#top">4H GROUP</a>
     <div class="nav-links">
       <a href="#sofai">SOFAI 4H</a>
@@ -42,13 +42,13 @@
   <main id="top">
     <!-- Contact -->
     <section class="wire-section contact-section" id="contact">
-      <h1>CONTACT US</h1>
+      <h1 data-i18n="contactTitle">CONTACT US</h1>
       <div class="contact-grid">
    
         <div class="contact-column">
                <div class="info">
-          <h1>THE OFFLINE PLATFORM</h1>
-          <p>Thank you for being part of our community.</p>
+          <h1 data-i18n="offlineTitle">THE OFFLINE PLATFORM</h1>
+          <p data-i18n="offlineDescription">Thank you for being part of our community.</p>
         </div>
           <a href="https://youtube.com/@SOFAI4H"><span class="social-icon"><i data-lucide="youtube"></i></span><strong>SOFAI 4H</strong></a>
           <a href="https://youtube.com/@MORGAN4H"><span class="social-icon"><i data-lucide="youtube"></i></span><strong>MORGAN 4H</strong></a>
@@ -56,23 +56,23 @@
         </div>
         <div class="contact-column">
                   <div class="info">
-          <h1>THE online PLATFORM</h1>
-          <p>Enjoy the online experience.</p>
+          <h1 data-i18n="onlineTitle">THE online PLATFORM</h1>
+          <p data-i18n="onlineDescription">Enjoy the online experience.</p>
         </div>
           <a href="https://kick.com/tmk4h"><span class="social-icon"><i data-lucide="gamepad-2"></i></span><strong>KICK</strong></a>
-          <a href="https://t.me/tmk4you"><span class="social-icon"><i data-lucide="send"></i></span><strong>Telegram</strong><small>Direct message</small></a>
-          <a href="https://discord.gg/p9UBMdF6U"><span class="social-icon"><i data-lucide="messages-square"></i></span><strong>Discord server</strong></a>
+          <a href="https://t.me/tmk4you"><span class="social-icon"><i data-lucide="send"></i></span><strong>Telegram</strong><small data-i18n="directMessage">Direct message</small></a>
+          <a href="https://discord.gg/p9UBMdF6U"><span class="social-icon"><i data-lucide="messages-square"></i></span><strong data-i18n="discordServer">Discord server</strong></a>
         </div>
         <div class="contact-column">
           <div class="info">
-          <h1>THE SUPPORT PLATFORM</h1>
-          <p>Thank you for showing your love and support.</p>
+          <h1 data-i18n="supportPlatformTitle">THE SUPPORT PLATFORM</h1>
+          <p data-i18n="supportPlatformDescription">Thank you for showing your love and support.</p>
         </div>
-          <a href="mailto:team4har@gmail.com"><span class="social-icon"><i data-lucide="mail"></i></span><strong>EMAIL ME</strong></a>
+          <a href="mailto:team4har@gmail.com"><span class="social-icon"><i data-lucide="mail"></i></span><strong data-i18n="emailMe">EMAIL ME</strong></a>
           <a href="https://github.com/morgan4h"><span class="social-icon"><i data-lucide="github"></i></span><strong>github.com/morgan4h</strong></a>
-          <a href="https://sofai4h-shop.fourthwall.com"><span class="social-icon"><i data-lucide="shopping-bag"></i></span><strong>Market shop</strong></a>
+          <a href="https://sofai4h-shop.fourthwall.com"><span class="social-icon"><i data-lucide="shopping-bag"></i></span><strong data-i18n="marketShop">Market shop</strong></a>
           <a href="https://patreon.com/TMK4H"><span class="social-icon"><i data-lucide="heart-handshake"></i></span><strong>Patreon</strong></a>
-             <a href="https://www.youtube.com/channel/UCYGFlVh_W9nu7OC0yP_XlBQ/join"><span class="social-icon"><i data-lucide="badge-dollar-sign"></i></span><strong>YouTube Membership</strong></a>
+             <a href="https://www.youtube.com/channel/UCYGFlVh_W9nu7OC0yP_XlBQ/join"><span class="social-icon"><i data-lucide="badge-dollar-sign"></i></span><strong data-i18n="youtubeMembership">YouTube Membership</strong></a>
         </div>
       </div>
     </section>
@@ -81,20 +81,20 @@
     <section class="wire-section showcase-section" id="sofai">
       <header class="section-heading">
         <span>SOFAI 4H</span>
-        <small>VISIT FROM HERE</small>
+        <small data-i18n="visitFromHere">VISIT FROM HERE</small>
       </header>
       <div class="showcase-grid">
         <a class="showcase-card" href="https://sofai4h.page.gd/blog/blog-php/public/pages/community.html">
-          <canvas class="canvas-art" data-art="blog" aria-label="Abstract purple blog artwork"></canvas>
-          <span>BLOG S4H</span>
+          <img class="canvas-art" src="pics/blog4h.png" data-art="blog" alt="Abstract purple blog artwork" data-i18n-alt="blogArtwork">
+          <span data-i18n="blogLabel">BLOG S4H</span>
         </a>
         <a class="showcase-card" href="gamef4h/index.html">
-          <canvas class="canvas-art" data-art="game" aria-label="Abstract purple game artwork"></canvas>
-          <span>F4H CLONE</span>
+          <img class="canvas-art" src="pics/f4h.png" alt="F4H game artwork" data-i18n-alt="gameArtwork">
+          <span data-i18n="gameLabel">F4H CLONE</span>
         </a>
         <a class="showcase-card" href="#">
-          <canvas class="canvas-art" data-art="hermes" aria-label="Abstract purple Hermes artwork"></canvas>
-          <span>HERMES 4H</span>
+          <img class="canvas-art" src="pics/heremes4h.png" alt="Hermes 4H artwork" data-i18n-alt="hermesArtwork">
+          <span data-i18n="hermesLabel">HERMES 4H</span>
         </a>
       </div>
     </section>
@@ -103,16 +103,16 @@
     <section class="wire-section showcase-section" id="morgan">
       <header class="section-heading">
         <span>MORGAN 4H</span>
-        <small>VISIT FROM HERE</small>
+        <small data-i18n="visitFromHere">VISIT FROM HERE</small>
       </header>
       <div class="showcase-grid showcase-grid-two">
         <a class="showcase-card" href="#">
-          <canvas class="canvas-art" data-art="academy" aria-label="Abstract green academy artwork"></canvas>
-          <span>ACADEMY M4H</span>
+          <img class="canvas-art" src="pics/academy.jpeg" alt="Academy artwork" data-i18n-alt="academyArtwork">
+          <span data-i18n="academyLabel">ACADEMY M4H</span>
         </a>
         <a class="showcase-card" href="#">
-          <canvas class="canvas-art" data-art="podcast" aria-label="Abstract green podcast artwork"></canvas>
-          <span>PODCAST</span>
+          <img class="canvas-art" src="pics/podcast.jpeg" alt="Podcast artwork" data-i18n-alt="podcastArtwork">
+          <span data-i18n="podcastLabel">PODCAST</span>
         </a>
       </div>
     </section>
@@ -123,10 +123,10 @@
         <span>TMK 4H</span>
       </header>
       <a class="community-card" href="#">
-        <canvas class="canvas-art community-art" data-art="community" aria-label="Abstract blue community artwork"></canvas>
+        <img class="canvas-art community-art" src="pics/community.jpeg" alt="Community artwork" data-i18n-alt="communityArtwork">
         <div>
-          <strong>COMMUNITY T4H</strong>
-          <p>PLACE WHERE YOU CAN<br>EXPRESS YOURSELF FREELY</p>
+          <strong data-i18n="communityLabel">COMMUNITY T4H</strong>
+          <p data-i18n="communityDescription">PLACE WHERE YOU CAN EXPRESS YOURSELF FREELY</p>
         </div>
       </a>
     </section>
@@ -135,11 +135,9 @@
   <footer>
     <div>
       <strong>4H GROUP</strong>
-      <p>i'm just doing it, and i am not try to be the best or proving anything, just doing it 
-        beecause i doing it.
-      </p>
+      <p data-i18n="footerQuote">I'm just doing it. I'm not trying to be the best or prove anything; I'm doing it because I enjoy it.</p>
     </div>
-    <a href="#top"><span>Back to top</span><i data-lucide="arrow-up"></i></a>
+    <a href="#top"><span data-i18n="backToTop">Back to top</span><i data-lucide="arrow-up"></i></a>
   </footer>
 
   <script src="app.js"></script>

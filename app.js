@@ -86,34 +86,124 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fill();
   }
 
-  document.querySelectorAll('.canvas-art').forEach((canvas) => drawCanvasArt(canvas));
+  document.querySelectorAll('canvas.canvas-art').forEach((canvas) => drawCanvasArt(canvas));
   window.addEventListener('resize', () => {
-    document.querySelectorAll('.canvas-art').forEach((canvas) => drawCanvasArt(canvas));
+    document.querySelectorAll('canvas.canvas-art').forEach((canvas) => drawCanvasArt(canvas));
   });
 
   const langBackdrop = document.getElementById('langBackdrop');
   const langButtons = document.querySelectorAll('.lang-btn');
   const openLangBtn = document.getElementById('openLangBtn');
-  const savedLang = localStorage.getItem('portal_lang');
+  const translations = {
+    en: {
+      pageTitle: 'Cyber Community Portal', languageBadge: 'LANGUAGE SELECT', languageTitle: 'Choose Interface Language',
+      languagePrompt: 'Select your language.', navLabel: 'Main navigation',
+      contactTitle: 'CONTACT US', offlineTitle: 'THE OFFLINE PLATFORM',
+      offlineDescription: 'Thank you for being part of our community.',
+      onlineTitle: 'THE ONLINE PLATFORM', onlineDescription: 'Enjoy the online experience.',
+      directMessage: 'Direct message', discordServer: 'Discord server',
+      supportPlatformTitle: 'THE SUPPORT PLATFORM',
+      supportPlatformDescription: 'Thank you for showing your love and support.',
+      emailMe: 'EMAIL ME', marketShop: 'Market shop', youtubeMembership: 'YouTube Membership',
+      visitFromHere: 'VISIT FROM HERE', blogLabel: 'BLOG S4H', gameLabel: 'F4H CLONE',
+      hermesLabel: 'HERMES 4H', academyLabel: 'ACADEMY M4H', podcastLabel: 'PODCAST',
+      communityLabel: 'COMMUNITY T4H',
+      communityDescription: 'A place where you can express yourself freely.',
+      footerQuote: "I'm just doing it. I'm not trying to be the best or prove anything; I'm doing it because I enjoy it.",
+      backToTop: 'Back to top', blogArtwork: 'Abstract purple blog artwork',
+      gameArtwork: 'Abstract purple game artwork', hermesArtwork: 'Abstract purple Hermes artwork',
+      academyArtwork: 'Academy artwork', podcastArtwork: 'Podcast artwork',
+      communityArtwork: 'Community artwork'
+    },
+    ja: {
+      pageTitle: 'サイバーコミュニティポータル', languageBadge: '言語選択', languageTitle: '表示言語を選択',
+      languagePrompt: '使用する言語を選択してください。', navLabel: 'メインナビゲーション',
+      contactTitle: 'お問い合わせ', offlineTitle: 'オフラインプラットフォーム',
+      offlineDescription: 'コミュニティに参加していただき、ありがとうございます。',
+      onlineTitle: 'オンラインプラットフォーム', onlineDescription: 'オンラインでの体験をお楽しみください。',
+      directMessage: 'ダイレクトメッセージ', discordServer: 'Discordサーバー',
+      supportPlatformTitle: 'サポートプラットフォーム',
+      supportPlatformDescription: '応援とサポートをありがとうございます。',
+      emailMe: 'メールを送る', marketShop: '公式ショップ', youtubeMembership: 'YouTubeメンバーシップ',
+      visitFromHere: 'こちらからアクセス', blogLabel: 'ブログ S4H', gameLabel: 'F4H クローン',
+      hermesLabel: 'HERMES 4H', academyLabel: 'アカデミー M4H', podcastLabel: 'ポッドキャスト',
+      communityLabel: 'コミュニティ T4H',
+      communityDescription: '自由に自分を表現できる場所。',
+      footerQuote: 'ただ自分のやりたいことをしています。誰かに勝ったり、何かを証明したりするためではなく、好きだから続けています。',
+      backToTop: 'ページの先頭へ', blogArtwork: '紫色を基調としたブログの抽象アート',
+      gameArtwork: '紫色を基調としたゲームの抽象アート', hermesArtwork: '紫色を基調としたHermesの抽象アート',
+      academyArtwork: 'アカデミーの画像', podcastArtwork: 'ポッドキャストの画像',
+      communityArtwork: 'コミュニティの画像'
+    },
+    ar: {
+      pageTitle: 'بوابة مجتمع سايبر', languageBadge: 'اختيار اللغة', languageTitle: 'اختر لغة الواجهة',
+      languagePrompt: 'اختر لغتك.', navLabel: 'التنقل الرئيسي',
+      contactTitle: 'تواصل معنا', offlineTitle: 'منصة خارج الإنترنت',
+      offlineDescription: 'شكراً لكونك جزءاً من مجتمعنا.',
+      onlineTitle: 'المنصة عبر الإنترنت', onlineDescription: 'استمتع بالتجربة عبر الإنترنت.',
+      directMessage: 'رسالة مباشرة', discordServer: 'خادم ديسكورد',
+      supportPlatformTitle: 'منصة الدعم',
+      supportPlatformDescription: 'شكراً لمحبتكم ودعمكم.',
+      emailMe: 'راسلني', marketShop: 'المتجر', youtubeMembership: 'عضوية يوتيوب',
+      visitFromHere: 'تفضل بالزيارة من هنا', blogLabel: 'مدونة S4H', gameLabel: 'نسخة F4H',
+      hermesLabel: 'HERMES 4H', academyLabel: 'أكاديمية M4H', podcastLabel: 'بودكاست',
+      communityLabel: 'مجتمع T4H',
+      communityDescription: 'مكان يمكنك فيه التعبير عن نفسك بحرية.',
+      footerQuote: 'أفعل ما أحب. لا أحاول أن أكون الأفضل أو أن أثبت شيئاً؛ أفعله لأنني أستمتع به.',
+      backToTop: 'العودة إلى الأعلى', blogArtwork: 'تصميم فني تجريدي للمدونة باللون البنفسجي',
+      gameArtwork: 'تصميم فني تجريدي للعبة باللون البنفسجي', hermesArtwork: 'تصميم فني تجريدي لهيرميس باللون البنفسجي',
+      academyArtwork: 'صورة الأكاديمية', podcastArtwork: 'صورة البودكاست',
+      communityArtwork: 'صورة المجتمع'
+    }
+  };
 
-  function applyLanguage(lang) {
-    document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-
-    const translatableElements = document.querySelectorAll('[data-en]');
-    translatableElements.forEach((el) => {
-      if (el.dataset[lang]) {
-        el.textContent = el.dataset[lang];
-      }
-    });
-
-    localStorage.setItem('portal_lang', lang);
+  function readSavedLanguage() {
+    try {
+      const saved = localStorage.getItem('portal_lang');
+      return Object.hasOwn(translations, saved) ? saved : null;
+    } catch (error) {
+      return null;
+    }
   }
 
-  // Open modal if user hasn't selected a language before
-  if (!savedLang) {
-    langBackdrop.classList.add('is-open');
-  } else {
+  function applyLanguage(lang) {
+    const chosen = Object.hasOwn(translations, lang) ? lang : 'en';
+    const dictionary = translations[chosen];
+    const direction = chosen === 'ar' ? 'rtl' : 'ltr';
+
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = direction;
+    document.body.dir = direction;
+    document.title = dictionary.pageTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      if (dictionary[key]) element.textContent = dictionary[key];
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+      const key = element.dataset.i18nAria;
+      if (dictionary[key]) element.setAttribute('aria-label', dictionary[key]);
+    });
+
+    document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
+      const key = element.dataset.i18nAlt;
+      if (dictionary[key]) element.setAttribute('alt', dictionary[key]);
+    });
+
+    try {
+      localStorage.setItem('portal_lang', chosen);
+    } catch (error) {
+      // The selected language still applies for this page view if storage is unavailable.
+    }
+  }
+
+  const savedLang = readSavedLanguage();
+  if (savedLang) {
     applyLanguage(savedLang);
+    langBackdrop.classList.remove('is-open');
+  } else {
+    langBackdrop.classList.add('is-open');
   }
 
   langButtons.forEach((button) => {
@@ -123,16 +213,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Re-open Language Modal via Top Button
   if (openLangBtn) {
-    openLangBtn.addEventListener('click', () => {
-      langBackdrop.classList.add('is-open');
-    });
+    openLangBtn.addEventListener('click', () => langBackdrop.classList.add('is-open'));
   }
 
-  // Close language modal when clicking backdrop
   langBackdrop.addEventListener('click', (event) => {
-    if (event.target === langBackdrop && localStorage.getItem('portal_lang')) {
+    if (event.target === langBackdrop && readSavedLanguage()) {
       langBackdrop.classList.remove('is-open');
     }
   });
